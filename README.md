@@ -74,17 +74,9 @@ The final path should look like this:
 
 Restart or reload Codex so the skill metadata can be discovered.
 
-### 3. Use The Skill
+### 3. Confirm The Skill Is Available
 
 Start a new Codex conversation and upload or mention an RFP, RFI, RFQ, tender, or proposal request. The skill should trigger automatically when the request matches its description.
-
-Example:
-
-```text
-Tengo un RFP para analizar. Quiero saber si vale la pena participar y que riesgos tiene.
-```
-
-The skill will first ask for the working language, then read the document, gather missing context, ask for EXPRESS or COMPLETE mode, and only then generate the analysis.
 
 ### 4. Update The Skill
 
@@ -102,6 +94,77 @@ Then restart or reload Codex again.
 - Make sure `SKILL.md` is directly inside `~/.codex/skills/analiza-rfp/`.
 - Make sure the skill folder is not nested one level too deep, such as `~/.codex/skills/analiza-rfp/skill-rfp-analyzer/SKILL.md`.
 - Restart Codex after installing or updating the skill.
+
+## How To Use
+
+### 1. Start With An RFP/RFI Request
+
+Open a new Codex conversation and upload the RFP/RFI document, or describe the document you want to analyze.
+
+Example prompts:
+
+```text
+Tengo un RFP para analizar. Quiero saber si vale la pena participar y que riesgos tiene.
+```
+
+```text
+Please analyze this RFI and tell me whether we should respond.
+```
+
+```text
+Analise este edital e prepare um briefing comercial para a equipe de vendas.
+```
+
+### 2. Choose The Working Language
+
+The skill always starts by asking:
+
+```text
+What language would you like to work in? / En que idioma queres trabajar? / Em que idioma voce gostaria de trabalhar?
+```
+
+Answer with the language you want for the conversation and final output.
+
+### 3. Let The Skill Read The Document
+
+After the document is available, the skill reads it first. It will not produce the analysis immediately because it needs to gather missing commercial context before making a recommendation.
+
+### 4. Answer Context Questions One At A Time
+
+The skill may ask about the customer, Oracle products in scope, competitors, decision makers, known champions, or deal history. Answer each question normally. If a detail is unknown, say so.
+
+### 5. Pick An Output Mode
+
+When prompted, choose one of:
+
+- `EXPRESS` for a short verdict, score, key risks, and immediate next step.
+- `COMPLETO` for the full 12-section executive briefing and Word-exportable structure.
+
+### 6. Continue Iterating After The Analysis
+
+After the first analysis, you can ask for targeted follow-ups without rerunning everything.
+
+Useful follow-up prompts:
+
+```text
+Profundiza en los requisitos tecnicos.
+```
+
+```text
+Arma el email para pedir una reunion de aclaraciones.
+```
+
+```text
+Que deberia escalar a Legal?
+```
+
+```text
+Genera el indice de la propuesta basado en este RFP.
+```
+
+```text
+Resume el veredicto para enviarlo por Slack.
+```
 
 ## Repository Structure
 
